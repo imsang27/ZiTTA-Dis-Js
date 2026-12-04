@@ -1,6 +1,11 @@
 const Discord = require('discord.js');
 const client = new Discord.Client();
-const token = process.argv.length == 2 ? process.env.token : 'NzQyMDYyMjkzNjU0OTYyMTg3.XzApXQ.TSgqIvVq4dKERd8Re5oz88UAFkM';
+// 봇 토큰은 코드에 적지 말고 환경 변수로 넘기세요 (예: DISCORD_TOKEN=... node index.js)
+const token = process.env.DISCORD_TOKEN || process.env.token;
+if (!token) {
+  console.error('DISCORD_TOKEN 환경 변수가 없습니다.');
+  process.exit(1);
+}
 const welcomeChannelName = "안녕하세요";
 const byeChannelName = "안녕히가세요";
 const welcomeChannelComment = "어서오세요.";
